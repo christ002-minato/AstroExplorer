@@ -1,4 +1,4 @@
-import { raToHMS, decToDMS, formatDistance, spectralTypeToColor, temperatureToColor } from "@/utils/astronomy";
+import { raToHMS, decToDMS, formatDistance, spectralTypeToColor, temperatureToColor, simbadFamilyLabel } from "@/utils/astronomy";
 import ObjectTypeBadge from "./ObjectTypeBadge";
 import type { AstronomicalObject, Star, Galaxy } from "@/types/astronomy";
 
@@ -45,6 +45,7 @@ export default function ObjectDetails({ object }: ObjectDetailsProps) {
 
   const isNotable = object.description != null;
   const notableObject = object as Star | Galaxy;
+  const family = object.type === "galaxy" ? (object as Galaxy).family : undefined;
 
   return (
     <div className="space-y-6">
@@ -54,7 +55,7 @@ export default function ObjectDetails({ object }: ObjectDetailsProps) {
             <h2 className="text-2xl font-display font-bold text-[#e8f0f8]">
               {object.name ?? (object.type === "star" ? (object.sourceId ? `Gaia DR3 ${object.sourceId}` : object.id) : object.id)}
             </h2>
-            <ObjectTypeBadge type={object.type} />
+            <ObjectTypeBadge type={object.type} label={simbadFamilyLabel(family)} />
           </div>
           <p className="text-xs font-mono text-[#3d5278]">ID: {object.id}</p>
         </div>
@@ -152,7 +153,7 @@ export default function ObjectDetails({ object }: ObjectDetailsProps) {
             <h3 className="text-xs font-mono text-[#38bdf8] uppercase tracking-widest mb-3">Properties</h3>
             <Row label="Family" value={object.family} />
             <Row label="SIMBAD OType" value={object.otype} />
-            <Row label="Type" value={object.morphologyCategory} />
+            <Row label="Type" value={object.family !== "Galaxy" ? object.family : object.morphologyCategory} />
             <Row label="Morphology" value={object.morphology} />
             <Row label="Magnitude (V/B/R)" value={object.magnitudeV != null || object.magnitudeB != null || object.magnitudeR != null
               ? [object.magnitudeV, object.magnitudeB, object.magnitudeR].filter((m) => m != null).map((m) => m!.toFixed(2)).join(" / ")

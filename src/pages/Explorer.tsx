@@ -98,7 +98,7 @@ export default function Explorer() {
                 Max Magnitude: {filters.magnitudeRange[1].toFixed(1)}
               </h4>
               <input
-                type="range" min={-2} max={22} step={0.5}
+                type="range" min={-2} max={26} step={0.5}
                 value={filters.magnitudeRange[1]}
                 onChange={(e) => setMagnitudeRange([-2, parseFloat(e.target.value)])}
                 className="w-full"

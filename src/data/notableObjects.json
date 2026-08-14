@@ -232,7 +232,7 @@
   {
     "id": "galaxy-andromeda",
     "name": "Andromeda Galaxy",
-    "aliases": ["Andromeda", "M31"],
+    "aliases": ["Andromeda", "Andromède", "M31"],
     "type": "galaxy",
     "description": "Grande galaxie spirale la plus proche de la Voie lactée, visible à l'œil nu par nuit claire.",
     "catalogIds": { "messier": "M31", "ngc": "NGC 224" },

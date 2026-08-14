@@ -3,7 +3,10 @@ import type { FilterState, ObjectType } from "@/types/astronomy";
 
 const DEFAULT_FILTERS: FilterState = {
   types: ["star", "exoplanet", "galaxy"],
-  magnitudeRange: [-2, 22],
+  // Apparent magnitude, per source: Gaia bright stars top out near mag 10 while
+  // the faintest SIMBAD objects (mostly AGNs) reach ≈25, so the default bound
+  // must not hide catalog entries.
+  magnitudeRange: [-2, 26],
   // Light-years; the upper bound covers galaxies out to z ≈ 4 (quasars in SIMBAD).
   distanceRange: [0, 1e14],
   spectralTypes: [],

@@ -34,7 +34,7 @@ export default function GalaxyFilters({ filters, onMagnitudeChange, onMorphology
         </h4>
         <input
           type="range"
-          min={-2} max={22} step={0.5}
+          min={-2} max={26} step={0.5}
           value={filters.magnitudeRange[1]}
           onChange={(e) => onMagnitudeChange([filters.magnitudeRange[0], parseFloat(e.target.value)])}
           className="w-full"

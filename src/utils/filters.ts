@@ -49,7 +49,15 @@ export function filterPlanets(planets: Exoplanet[], filters: Partial<FilterState
 export function filterGalaxies(galaxies: Galaxy[], filters: Partial<FilterState>, query: string): Galaxy[] {
   const q = query.toLowerCase();
   return galaxies.filter((g) => {
-    if (q && !g.name.toLowerCase().includes(q) && !g.morphology?.toLowerCase().includes(q)) return false;
+    if (
+      q &&
+      !g.name.toLowerCase().includes(q) &&
+      !(g.morphology ?? "").toLowerCase().includes(q) &&
+      !(g.morphologyCategory ?? "").toLowerCase().includes(q) &&
+      !(g.otype ?? "").toLowerCase().includes(q) &&
+      !(g.family ?? "").toLowerCase().includes(q)
+    )
+      return false;
     if (filters.magnitudeRange && g.magnitude != null) {
       const [min, max] = filters.magnitudeRange;
       if (g.magnitude < min || g.magnitude > max) return false;

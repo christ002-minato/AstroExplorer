@@ -3,6 +3,7 @@ import type { ObjectType } from "@/types/astronomy";
 
 interface ObjectTypeBadgeProps {
   type: ObjectType;
+  label?: string;
 }
 
 const config: Record<ObjectType, { label: string; color: "yellow" | "blue" | "purple" }> = {
@@ -11,7 +12,7 @@ const config: Record<ObjectType, { label: string; color: "yellow" | "blue" | "pu
   galaxy: { label: "◎ Galaxy", color: "purple" },
 };
 
-export default function ObjectTypeBadge({ type }: ObjectTypeBadgeProps) {
-  const { label, color } = config[type];
-  return <Badge color={color}>{label}</Badge>;
+export default function ObjectTypeBadge({ type, label }: ObjectTypeBadgeProps) {
+  const { label: defaultLabel, color } = config[type];
+  return <Badge color={color}>{label ?? defaultLabel}</Badge>;
 }

@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import Card from "@/components/ui/Card";
 import ObjectTypeBadge from "./ObjectTypeBadge";
-import { formatDistance } from "@/utils/astronomy";
+import { formatDistance, simbadFamilyLabel } from "@/utils/astronomy";
 import type { Galaxy } from "@/types/astronomy";
 
 interface GalaxyCardProps {
@@ -9,7 +9,8 @@ interface GalaxyCardProps {
 }
 
 export default function GalaxyCard({ galaxy }: GalaxyCardProps) {
-  const category = galaxy.morphologyCategory ?? (galaxy.morphology ? galaxy.morphology[0] : null);
+  const category =
+    galaxy.family !== "Galaxy" ? null : galaxy.morphologyCategory ?? (galaxy.morphology ? galaxy.morphology[0] : null);
   const catColor =
     category === "Spiral" ? "#38bdf8" : category === "Elliptical" ? "#a78bfa" : category === "Irregular" ? "#fb923c" : "#5c7aaa";
 
@@ -21,7 +22,7 @@ export default function GalaxyCard({ galaxy }: GalaxyCardProps) {
             <div className="w-3 h-3 rounded-full shrink-0 mt-0.5" style={{ backgroundColor: catColor, boxShadow: `0 0 6px ${catColor}88` }} />
             <h3 className="font-display font-semibold text-[#e8f0f8] text-sm leading-tight">{galaxy.name}</h3>
           </div>
-          <ObjectTypeBadge type="galaxy" />
+          <ObjectTypeBadge type="galaxy" label={simbadFamilyLabel(galaxy.family)} />
         </div>
 
         <dl className="grid grid-cols-2 gap-x-4 gap-y-1.5 text-xs">

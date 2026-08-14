@@ -1,16 +1,19 @@
 export function raToHMS(ra: number): string {
-  const hours = Math.floor(ra / 15);
-  const minutes = Math.floor(((ra / 15) - hours) * 60);
-  const seconds = (((ra / 15) - hours) * 60 - minutes) * 60;
+  const totalSeconds = Math.round((ra / 15) * 3600 * 10) / 10;
+  const seconds = totalSeconds % 60;
+  const totalMinutes = Math.floor(totalSeconds / 60);
+  const minutes = totalMinutes % 60;
+  const hours = Math.floor(totalMinutes / 60);
   return `${hours.toString().padStart(2, "0")}h ${minutes.toString().padStart(2, "0")}m ${seconds.toFixed(1).padStart(4, "0")}s`;
 }
 
 export function decToDMS(dec: number): string {
   const sign = dec >= 0 ? "+" : "-";
-  const abs = Math.abs(dec);
-  const degrees = Math.floor(abs);
-  const minutes = Math.floor((abs - degrees) * 60);
-  const seconds = ((abs - degrees) * 60 - minutes) * 60;
+  const totalSeconds = Math.round(Math.abs(dec) * 3600 * 10) / 10;
+  const seconds = totalSeconds % 60;
+  const totalMinutes = Math.floor(totalSeconds / 60);
+  const minutes = totalMinutes % 60;
+  const degrees = Math.floor(totalMinutes / 60);
   return `${sign}${degrees.toString().padStart(2, "0")}° ${minutes.toString().padStart(2, "0")}' ${seconds.toFixed(1).padStart(4, "0")}"`;
 }
 
@@ -85,4 +88,18 @@ export function morphologyCategoryOf(morphology: string | undefined | null): str
 
 export function parsecToLightyears(parsecs: number): number {
   return parsecs * 3.26156;
+}
+
+/** Human label for a SIMBAD coarse family, used on badges and type rows. */
+export function simbadFamilyLabel(family: string | undefined): string | undefined {
+  if (!family) return undefined;
+  const FAMILY_LABEL: Record<string, string> = {
+    Galaxy: "◎ Galaxy",
+    Nebula: "◎ Nebula",
+    AGN: "◎ AGN",
+    Quasar: "◎ Quasar",
+    "Star Cluster": "◎ Star Cluster",
+    Interstellar: "◎ Interstellar",
+  };
+  return FAMILY_LABEL[family];
 }
