@@ -1,0 +1,383 @@
+[
+  {
+    "id": "star-sirius",
+    "name": "Sirius",
+    "aliases": ["Sirius", "Alpha Canis Majoris", "α CMa"],
+    "type": "star",
+    "description": "Étoile la plus brillante du ciel nocturne, située dans la constellation du Grand Chien.",
+    "catalogIds": {},
+    "ra": 101.287,
+    "dec": -16.716
+  },
+  {
+    "id": "star-canopus",
+    "name": "Canopus",
+    "aliases": ["Canopus", "Alpha Carinae", "α Car"],
+    "type": "star",
+    "description": "Seconde étoile la plus brillante du ciel, repérée dans la constellation de la Carène.",
+    "catalogIds": {},
+    "ra": 95.987,
+    "dec": -52.695
+  },
+  {
+    "id": "star-alpha-centauri-a",
+    "name": "Alpha Centauri A",
+    "aliases": ["Rigil Kentaurus", "Alpha Centauri A", "α Cen A"],
+    "type": "star",
+    "description": "Composante principale du système triple Alpha Centauri, l'une des étoiles les plus proches du Soleil.",
+    "catalogIds": {},
+    "ra": 219.899,
+    "dec": -60.833
+  },
+  {
+    "id": "star-proxima-centauri",
+    "name": "Proxima Centauri",
+    "aliases": ["Proxima Centauri", "Alpha Centauri C", "GJ 551"],
+    "type": "star",
+    "description": "Naine rouge la plus proche du Système solaire, composante du système Alpha Centauri et hôte d'exoplanètes détectées.",
+    "catalogIds": { "gliese": "GJ 551" },
+    "ra": 217.429,
+    "dec": -62.679
+  },
+  {
+    "id": "star-arcturus",
+    "name": "Arcturus",
+    "aliases": ["Arcturus", "Alpha Boötis", "α Boo"],
+    "type": "star",
+    "description": "Géante rouge brillante de la constellation du Bouvier, bien visible depuis l'hémisphère nord.",
+    "catalogIds": {},
+    "ra": 213.915,
+    "dec": 19.182
+  },
+  {
+    "id": "star-vega",
+    "name": "Vega",
+    "aliases": ["Vega", "Alpha Lyrae", "α Lyr"],
+    "type": "star",
+    "description": "Étoile brillante de la Lyre, souvent utilisée comme référence photométrique et pour l'étalonnage.",
+    "catalogIds": {},
+    "ra": 279.234,
+    "dec": 38.783
+  },
+  {
+    "id": "star-capella",
+    "name": "Capella",
+    "aliases": ["Capella", "Alpha Aurigae", "α Aur"],
+    "type": "star",
+    "description": "Système stellaire multiple dans la constellation du Cocher, très brillante dans le ciel d'hiver boréal.",
+    "catalogIds": {},
+    "ra": 79.172,
+    "dec": 45.998
+  },
+  {
+    "id": "star-rigel",
+    "name": "Rigel",
+    "aliases": ["Rigel", "Beta Orionis", "β Ori"],
+    "type": "star",
+    "description": "Supergéante bleue de la constellation d'Orion, l'une des étoiles les plus lumineuses visibles à l'œil nu.",
+    "catalogIds": {},
+    "ra": 78.634,
+    "dec": -8.201
+  },
+  {
+    "id": "star-procyon",
+    "name": "Procyon",
+    "aliases": ["Procyon", "Alpha Canis Minoris", "α CMi"],
+    "type": "star",
+    "description": "Étoile brillante de la petite constellation du Petit Chien, proche et bien étudiée.",
+    "catalogIds": {},
+    "ra": 114.827,
+    "dec": 5.225
+  },
+  {
+    "id": "star-betelgeuse",
+    "name": "Betelgeuse",
+    "aliases": ["Betelgeuse", "Alpha Orionis", "α Ori"],
+    "type": "star",
+    "description": "Supergéante rouge de la constellation d'Orion, connue pour ses variations de luminosité et sa taille énorme.",
+    "catalogIds": {},
+    "ra": 88.792,
+    "dec": 7.407
+  },
+  {
+    "id": "star-achernar",
+    "name": "Achernar",
+    "aliases": ["Achernar", "Alpha Eridani", "α Eri"],
+    "type": "star",
+    "description": "Étoile très brillante de la constellation de l'Eridan, notable pour sa forme aplatie due à une rotation rapide.",
+    "catalogIds": {},
+    "ra": 24.428,
+    "dec": -57.236
+  },
+  {
+    "id": "star-altair",
+    "name": "Altair",
+    "aliases": ["Altair", "Alpha Aquilae", "α Aql"],
+    "type": "star",
+    "description": "Étoile brillante de l'Aigle, proche et rapide en rotation; membre du triangle d'été.",
+    "catalogIds": {},
+    "ra": 297.695,
+    "dec": 8.868
+  },
+  {
+    "id": "star-aldebaran",
+    "name": "Aldebaran",
+    "aliases": ["Aldebaran", "Alpha Tauri", "α Tau"],
+    "type": "star",
+    "description": "Géante orange au visage du Taurus, facilement repérable comme l'œil du Taureau.",
+    "catalogIds": {},
+    "ra": 68.98,
+    "dec": 16.509
+  },
+  {
+    "id": "star-antares",
+    "name": "Antares",
+    "aliases": ["Antares", "Alpha Scorpii", "α Sco"],
+    "type": "star",
+    "description": "Supergéante rouge et étoile principale de la constellation du Scorpion, facilement visible en été.",
+    "catalogIds": {},
+    "ra": 247.351,
+    "dec": -26.432
+  },
+  {
+    "id": "star-spica",
+    "name": "Spica",
+    "aliases": ["Spica", "Alpha Virginis", "α Vir"],
+    "type": "star",
+    "description": "Étoile brillante de la Vierge, système stellaire multiple et référence spectrale.",
+    "catalogIds": {},
+    "ra": 201.298,
+    "dec": -11.161
+  },
+  {
+    "id": "star-pollux",
+    "name": "Pollux",
+    "aliases": ["Pollux", "Beta Geminorum", "β Gem"],
+    "type": "star",
+    "description": "Étoile brillante de la constellation des Gémeaux, compagnon de Castor visuel dans le ciel.",
+    "catalogIds": {},
+    "ra": 116.328,
+    "dec": 28.026
+  },
+  {
+    "id": "star-fomalhaut",
+    "name": "Fomalhaut",
+    "aliases": ["Fomalhaut", "Alpha Piscis Austrini", "α PsA"],
+    "type": "star",
+    "description": "Étoile brillante entourée d'un disque débordant de débris, située dans le Poisson Austral.",
+    "catalogIds": {},
+    "ra": 344.412,
+    "dec": -29.621
+  },
+  {
+    "id": "star-deneb",
+    "name": "Deneb",
+    "aliases": ["Deneb", "Alpha Cygni", "α Cyg"],
+    "type": "star",
+    "description": "Étoile supergéante de la constellation du Cygne et sommet du triangle d'été; très lumineuse.",
+    "catalogIds": {},
+    "ra": 310.357,
+    "dec": 45.28
+  },
+  {
+    "id": "star-regulus",
+    "name": "Regulus",
+    "aliases": ["Regulus", "Alpha Leonis", "α Leo"],
+    "type": "star",
+    "description": "Étoile la plus brillante de la constellation du Lion, souvent repérée près de l'écliptique.",
+    "catalogIds": {},
+    "ra": 152.093,
+    "dec": 11.967
+  },
+  {
+    "id": "star-bellatrix",
+    "name": "Bellatrix",
+    "aliases": ["Bellatrix", "Gamma Orionis", "γ Ori"],
+    "type": "star",
+    "description": "Étoile chaude et bleue de la constellation d'Orion, formant l'épaule du chasseur.",
+    "catalogIds": {},
+    "ra": 81.282,
+    "dec": 6.35
+  },
+  {
+    "id": "star-castor",
+    "name": "Castor",
+    "aliases": ["Castor", "Alpha Geminorum", "α Gem"],
+    "type": "star",
+    "description": "Système stellaire multiple de la constellation des Gémeaux, voisin visuel de Pollux.",
+    "catalogIds": {},
+    "ra": 113.649,
+    "dec": 31.888
+  },
+  {
+    "id": "star-alnilam",
+    "name": "Alnilam",
+    "aliases": ["Alnilam", "Epsilon Orionis"],
+    "type": "star",
+    "description": "Étoile supergéante bleue formant le milieu de la ceinture d'Orion.",
+    "catalogIds": {},
+    "ra": 84.053,
+    "dec": -1.201
+  },
+  {
+    "id": "star-alnitak",
+    "name": "Alnitak",
+    "aliases": ["Alnitak", "Zeta Orionis", "ζ Ori"],
+    "type": "star",
+    "description": "Étoile massive située à une extrémité de la ceinture d'Orion, associée à des nébuleuses d'émission.",
+    "catalogIds": {},
+    "ra": 85.189,
+    "dec": -1.943
+  },
+  {
+    "id": "galaxy-andromeda",
+    "name": "Andromeda Galaxy",
+    "aliases": ["Andromeda", "M31"],
+    "type": "galaxy",
+    "description": "Grande galaxie spirale la plus proche de la Voie lactée, visible à l'œil nu par nuit claire.",
+    "catalogIds": { "messier": "M31", "ngc": "NGC 224" },
+    "ra": 10.685,
+    "dec": 41.269
+  },
+  {
+    "id": "galaxy-triangulum",
+    "name": "Triangulum Galaxy",
+    "aliases": ["Triangulum", "M33", "NGC 598"],
+    "type": "galaxy",
+    "description": "Galaxie spirale voisine de la Voie lactée et d'Andromède, objet Messier M33.",
+    "catalogIds": { "messier": "M33", "ngc": "NGC 598" },
+    "ra": 23.462,
+    "dec": 30.66
+  },
+  {
+    "id": "galaxy-large-magellanic-cloud",
+    "name": "Large Magellanic Cloud",
+    "aliases": ["LMC", "Large Magellanic Cloud"],
+    "type": "galaxy",
+    "description": "Grand Nuage de Magellan, galaxie satellite irrégulière de la Voie lactée visible depuis l'hémisphère sud.",
+    "catalogIds": {},
+    "ra": 80.894,
+    "dec": -69.756
+  },
+  {
+    "id": "galaxy-small-magellanic-cloud",
+    "name": "Small Magellanic Cloud",
+    "aliases": ["SMC", "Small Magellanic Cloud"],
+    "type": "galaxy",
+    "description": "Petit Nuage de Magellan, petite galaxie satellite irrégulière de la Voie lactée.",
+    "catalogIds": {},
+    "ra": 13.158,
+    "dec": -72.8
+  },
+  {
+    "id": "galaxy-m87",
+    "name": "M87 (Virgo A)",
+    "aliases": ["M87", "Virgo A", "NGC 4486"],
+    "type": "galaxy",
+    "description": "Grande galaxie elliptique au centre de l'amas de la Vierge, notable pour son noyau actif.",
+    "catalogIds": { "messier": "M87", "ngc": "NGC 4486" },
+    "ra": 187.705,
+    "dec": 12.391
+  },
+  {
+    "id": "galaxy-m51",
+    "name": "Whirlpool Galaxy",
+    "aliases": ["M51", "NGC 5194"],
+    "type": "galaxy",
+    "description": "Galaxie spirale en interaction avec une galaxie compagnon, célèbre pour sa structure en spirale.",
+    "catalogIds": { "messier": "M51", "ngc": "NGC 5194" },
+    "ra": 202.469,
+    "dec": 47.195
+  },
+  {
+    "id": "galaxy-m81",
+    "name": "Bode's Galaxy",
+    "aliases": ["M81", "Bode's Galaxy", "NGC 3031"],
+    "type": "galaxy",
+    "description": "Grande galaxie spirale proche dans la constellation d'Ursa Major, souvent observée en amateur.",
+    "catalogIds": { "messier": "M81", "ngc": "NGC 3031" },
+    "ra": 148.888,
+    "dec": 69.065
+  },
+  {
+    "id": "galaxy-m82",
+    "name": "Cigar Galaxy",
+    "aliases": ["M82", "Cigar Galaxy", "NGC 3034"],
+    "type": "galaxy",
+    "description": "Galaxie starburst proche de M81, connue pour son intense formation d'étoiles.",
+    "catalogIds": { "messier": "M82", "ngc": "NGC 3034" },
+    "ra": 148.969,
+    "dec": 69.68
+  },
+  {
+    "id": "galaxy-m104",
+    "name": "Sombrero Galaxy",
+    "aliases": ["M104", "Sombrero Galaxy", "NGC 4594"],
+    "type": "galaxy",
+    "description": "Galaxie à disque prononcé et bulbe central massif située dans la constellation de la Vierge.",
+    "catalogIds": { "messier": "M104", "ngc": "NGC 4594" },
+    "ra": 189.997,
+    "dec": -11.623
+  },
+  {
+    "id": "galaxy-m101",
+    "name": "Pinwheel Galaxy",
+    "aliases": ["M101", "Pinwheel Galaxy", "NGC 5457"],
+    "type": "galaxy",
+    "description": "Grande galaxie spirale face-on, connue pour ses bras en étoile et ses régions HII.",
+    "catalogIds": { "messier": "M101", "ngc": "NGC 5457" },
+    "ra": 210.802,
+    "dec": 54.349
+  },
+  {
+    "id": "galaxy-ngc253",
+    "name": "Sculptor Galaxy",
+    "aliases": ["Sculptor Galaxy", "NGC 253"],
+    "type": "galaxy",
+    "description": "Grande galaxie spirale dans la constellation du Sculpteur, brillante en infrarouge.",
+    "catalogIds": { "ngc": "NGC 253" },
+    "ra": 11.888,
+    "dec": -25.288
+  }
+  ,
+  {
+    "id": "star-polaris",
+    "name": "Polaris",
+    "aliases": ["Polaris", "Alpha Ursae Minoris", "α UMi"],
+    "type": "star",
+    "description": "Étoile variable céphéide classique située près du pôle nord céleste.",
+    "catalogIds": { "hd": "HD 8890", "hip": "HIP 11767", "bayer": "α UMi" },
+    "ra": 37.95456067,
+    "dec": 89.26410897
+  },
+  {
+    "id": "star-mira",
+    "name": "Mira",
+    "aliases": ["Mira", "Omicron Ceti", "ο Cet"],
+    "type": "star",
+    "description": "Prototype des étoiles variables Mira, une gigantesque variable rouge en constellation de la Baleine.",
+    "catalogIds": { "hd": "HD 14386", "hr": "HR 681", "bayer": "ο Cet" },
+    "ra": 34.83663376,
+    "dec": -2.97763767
+  },
+  {
+    "id": "star-algol",
+    "name": "Algol",
+    "aliases": ["Algol", "Beta Persei", "β Per"],
+    "type": "star",
+    "description": "Étoile binaire éclipsante célèbre dans la constellation de Persée (Algol).",
+    "catalogIds": { "hd": "HD 19356", "hip": "HIP 14576", "hr": "HR 936", "bayer": "β Per" },
+    "ra": 47.0422185563,
+    "dec": 40.9556466703
+  },
+  {
+    "id": "star-mintaka",
+    "name": "Mintaka",
+    "aliases": ["Mintaka", "Delta Orionis", "δ Ori"],
+    "type": "star",
+    "description": "Composante orientale de la ceinture d'Orion, système multiple bien connu.",
+    "catalogIds": {},
+    "ra": 83.00166706,
+    "dec": -0.29909511
+  }
+]

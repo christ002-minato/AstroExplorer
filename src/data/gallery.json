@@ -1,0 +1,152 @@
+[
+  {
+    "id": "gal-001",
+    "title": "Galaxie d'Andromède",
+    "category": "galaxies",
+    "description": "La galaxie d'Andromède (M31) est la galaxie spirale la plus proche de la Voie Lactée, à 2,537 millions d'années-lumière. Elle est visible à l'œil nu par nuit claire.",
+    "source": "Unsplash — arnaud girault",
+    "objectType": "Galaxie spirale",
+    "thumbnail": "https://images.unsplash.com/photo-1721062621903-d9ceeb5c3ba6?w=400&h=300&fit=crop&auto=format",
+    "full": "https://images.unsplash.com/photo-1721062621903-d9ceeb5c3ba6?w=1200&h=900&fit=crop&auto=format"
+  },
+  {
+    "id": "gal-002",
+    "title": "Nébuleuse colorée",
+    "category": "nebulae",
+    "description": "Les nébuleuses sont d'immenses nuages de gaz et de poussières interstellaires, souvent des berceaux de formation stellaire. Leurs couleurs proviennent de l'émission ou la réflexion de la lumière.",
+    "source": "Unsplash — Steve Gribble",
+    "objectType": "Nébuleuse à émission",
+    "thumbnail": "https://images.unsplash.com/photo-1679850988136-5c5d78237d03?w=400&h=300&fit=crop&auto=format",
+    "full": "https://images.unsplash.com/photo-1679850988136-5c5d78237d03?w=1200&h=900&fit=crop&auto=format"
+  },
+  {
+    "id": "gal-003",
+    "title": "Galaxie spirale lointaine",
+    "category": "galaxies",
+    "description": "Une galaxie spirale caractérisée par ses bras enroulés autour d'un noyau central brillant. Des milliards d'étoiles, de nuages de gaz et de matière noire composent ces structures gigantesques.",
+    "source": "Unsplash — Anders Drange",
+    "objectType": "Galaxie spirale",
+    "thumbnail": "https://images.unsplash.com/photo-1657215339554-6f1badb08453?w=400&h=300&fit=crop&auto=format",
+    "full": "https://images.unsplash.com/photo-1657215339554-6f1badb08453?w=1200&h=900&fit=crop&auto=format"
+  },
+  {
+    "id": "gal-004",
+    "title": "Région stellaire active",
+    "category": "deep-sky",
+    "description": "Région de formation stellaire intense où de jeunes étoiles massives ionisent le gaz environnant, créant des structures lumineuses spectaculaires dans le rayonnement infrarouge et visible.",
+    "source": "Unsplash — NASA Hubble Space Telescope",
+    "objectType": "Région HII",
+    "thumbnail": "https://images.unsplash.com/photo-1707588883421-8931c3317d5a?w=400&h=300&fit=crop&auto=format",
+    "full": "https://images.unsplash.com/photo-1707588883421-8931c3317d5a?w=1200&h=900&fit=crop&auto=format"
+  },
+  {
+    "id": "gal-005",
+    "title": "Nébuleuse planétaire",
+    "category": "nebulae",
+    "description": "Une nébuleuse planétaire se forme lors de la mort d'une étoile de type solaire. L'étoile centrale expulse ses couches externes, créant des structures concentriques de gaz ionisé aux couleurs intenses.",
+    "source": "Unsplash — Scott Lord",
+    "objectType": "Nébuleuse planétaire",
+    "thumbnail": "https://images.unsplash.com/photo-1724715060079-8ce6c4af6e09?w=400&h=300&fit=crop&auto=format",
+    "full": "https://images.unsplash.com/photo-1724715060079-8ce6c4af6e09?w=1200&h=900&fit=crop&auto=format"
+  },
+  {
+    "id": "gal-006",
+    "title": "Amas globulaire",
+    "category": "stars",
+    "description": "Les amas globulaires sont des concentrations sphériques de centaines de milliers d'étoiles vieilles, liées gravitationnellement. Ils orbitent autour des galaxies et datent souvent des premières phases de l'univers.",
+    "source": "Unsplash — Scott Lord",
+    "objectType": "Amas globulaire",
+    "thumbnail": "https://images.unsplash.com/photo-1725654730257-236397b73557?w=400&h=300&fit=crop&auto=format",
+    "full": "https://images.unsplash.com/photo-1725654730257-236397b73557?w=1200&h=900&fit=crop&auto=format"
+  },
+  {
+    "id": "gal-007",
+    "title": "Vue du système solaire",
+    "category": "solar-system",
+    "description": "Représentation artistique du système solaire illustrant la diversité de ses huit planètes, depuis les planètes telluriques internes aux géantes gazeuses et glacées du système externe.",
+    "source": "Unsplash — NASA Hubble Space Telescope",
+    "objectType": "Système planétaire",
+    "thumbnail": "https://images.unsplash.com/photo-1711560217836-f42ac4a11a4f?w=400&h=300&fit=crop&auto=format",
+    "full": "https://images.unsplash.com/photo-1711560217836-f42ac4a11a4f?w=1200&h=900&fit=crop&auto=format"
+  },
+  {
+    "id": "gal-008",
+    "title": "Planète tellurique",
+    "category": "planets",
+    "description": "Représentation artistique d'une planète tellurique rocheuse en orbite autour de son étoile. Ces mondes, similaires à Mars, présentent des surfaces cratérisées et une géologie active ou fossile.",
+    "source": "Unsplash — Javier Miranda",
+    "objectType": "Planète tellurique",
+    "thumbnail": "https://images.unsplash.com/photo-1696384036025-c7d7b7f6584d?w=400&h=300&fit=crop&auto=format",
+    "full": "https://images.unsplash.com/photo-1696384036025-c7d7b7f6584d?w=1200&h=900&fit=crop&auto=format"
+  },
+  {
+    "id": "gal-009",
+    "title": "Étoile et exoplanète",
+    "category": "planets",
+    "description": "Vue artistique d'une exoplanète en transit devant son étoile hôte. Cette technique de détection permet de mesurer la baisse de luminosité et d'en déduire la taille et la composition de la planète.",
+    "source": "Unsplash — NASA Hubble Space Telescope",
+    "objectType": "Exoplanète en transit",
+    "thumbnail": "https://images.unsplash.com/photo-1710268469141-07748f09141f?w=400&h=300&fit=crop&auto=format",
+    "full": "https://images.unsplash.com/photo-1710268469141-07748f09141f?w=1200&h=900&fit=crop&auto=format"
+  },
+  {
+    "id": "gal-010",
+    "title": "Sphères célestes",
+    "category": "deep-sky",
+    "description": "Visualisation conceptuelle de la courbure de l'espace-temps autour de corps célestes massifs. Selon la relativité générale, la masse déforme l'espace-temps, influençant le mouvement de tous les objets à proximité.",
+    "source": "Unsplash — Brecht Corbeel",
+    "objectType": "Concept — Relativité générale",
+    "thumbnail": "https://images.unsplash.com/photo-1781798534119-92d61fb45188?w=400&h=300&fit=crop&auto=format",
+    "full": "https://images.unsplash.com/photo-1781798534119-92d61fb45188?w=1200&h=900&fit=crop&auto=format"
+  },
+  {
+    "id": "gal-011",
+    "title": "Planètes lumineuses",
+    "category": "solar-system",
+    "description": "Illustration artistique de corps planétaires dans l'espace profond. Les planètes gazeuses géantes brillent d'une lumière réfléchie et dégagent parfois leur propre chaleur interne, notamment Jupiter.",
+    "source": "Unsplash — Logan Voss",
+    "objectType": "Planètes géantes gazeuses",
+    "thumbnail": "https://images.unsplash.com/photo-1741997699658-d37ee7a2e010?w=400&h=300&fit=crop&auto=format",
+    "full": "https://images.unsplash.com/photo-1741997699658-d37ee7a2e010?w=1200&h=900&fit=crop&auto=format"
+  },
+  {
+    "id": "gal-012",
+    "title": "Champ d'étoiles",
+    "category": "stars",
+    "description": "Un champ stellaire dense révèle la richesse de notre galaxie. La Voie Lactée contient entre 200 et 400 milliards d'étoiles, dont beaucoup sont invisibles à l'œil nu mais révélées par les télescopes.",
+    "source": "Unsplash — Quilia",
+    "objectType": "Champ stellaire",
+    "thumbnail": "https://images.unsplash.com/photo-1616712134411-6b6ae89bc3ba?w=400&h=300&fit=crop&auto=format",
+    "full": "https://images.unsplash.com/photo-1616712134411-6b6ae89bc3ba?w=1200&h=900&fit=crop&auto=format"
+  },
+  {
+    "id": "gal-013",
+    "title": "Ciel profond — infrarouge",
+    "category": "deep-sky",
+    "description": "Image composite multi-longueurs d'onde révélant des structures invisibles en lumière visible. L'astronomie infrarouge permet de percer les nuages de poussière et d'observer les stades précoces de formation stellaire.",
+    "source": "Unsplash — Shot by Cerqueira",
+    "objectType": "Ciel profond multi-spectre",
+    "thumbnail": "https://images.unsplash.com/photo-1502134249126-9f3755a50d78?w=400&h=300&fit=crop&auto=format",
+    "full": "https://images.unsplash.com/photo-1502134249126-9f3755a50d78?w=1200&h=900&fit=crop&auto=format"
+  },
+  {
+    "id": "gal-014",
+    "title": "Étoile brillante solitaire",
+    "category": "stars",
+    "description": "Une étoile supergéante en fin de vie, entourée d'une coquille de matière éjectée. Ces astres massifs termineront leur existence en supernova, enrichissant le milieu interstellaire en éléments lourds.",
+    "source": "Unsplash — Brecht Corbeel",
+    "objectType": "Étoile supergéante",
+    "thumbnail": "https://images.unsplash.com/photo-1781798472524-1e91dd9bf0ac?w=400&h=300&fit=crop&auto=format",
+    "full": "https://images.unsplash.com/photo-1781798472524-1e91dd9bf0ac?w=1200&h=900&fit=crop&auto=format"
+  },
+  {
+    "id": "gal-015",
+    "title": "Déformation gravitationnelle",
+    "category": "deep-sky",
+    "description": "Représentation de la lentille gravitationnelle, un phénomène où la masse d'un objet courbe la lumière provenant d'une source distante. Einstein avait prédit cet effet dès 1915.",
+    "source": "Unsplash — Brecht Corbeel",
+    "objectType": "Lentille gravitationnelle",
+    "thumbnail": "https://images.unsplash.com/photo-1781798464294-f476644240a7?w=400&h=300&fit=crop&auto=format",
+    "full": "https://images.unsplash.com/photo-1781798464294-f476644240a7?w=1200&h=900&fit=crop&auto=format"
+  }
+]
