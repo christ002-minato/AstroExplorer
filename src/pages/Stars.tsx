@@ -43,7 +43,7 @@ export default function Stars() {
     return (
       <button
         onClick={() => toggleSort(k)}
-        className={`flex items-center gap-1 text-xs font-mono transition-colors ${active ? "text-[#38bdf8]" : "text-[#5c7aaa] hover:text-[#8aaad4]"}`}
+        className={`flex items-center gap-1 text-xs font-mono transition-colors ${active ? "text-[#fbbf24]" : "text-[#7d99c6] hover:text-[#b9d2ef]"}`}
       >
         {label}
         {active ? (sortAsc ? <ChevronUp size={12} /> : <ChevronDown size={12} />) : null}
@@ -53,12 +53,14 @@ export default function Stars() {
 
   return (
     <div className="flex h-full pb-20 lg:pb-0">
+      <div className="ambiance ambiance-stars" aria-hidden="true" />
+
       {/* Filters panel */}
       {showFilters && (
-        <aside className="w-56 shrink-0 border-r border-[#2a3a5c]/40 overflow-y-auto p-4">
+        <aside className="w-56 shrink-0 border-r border-[#148eFF]/15 glass-light overflow-y-auto p-4">
           <div className="flex items-center justify-between mb-4">
-            <h3 className="text-xs font-mono text-[#38bdf8] uppercase tracking-widest">Filters</h3>
-            <button onClick={resetFilters} className="text-[10px] font-mono text-[#5c7aaa] hover:text-[#c4d8ef]">Reset</button>
+            <h3 className="text-xs font-mono text-[#fbbf24] uppercase tracking-widest">Filters</h3>
+            <button onClick={resetFilters} className="text-[10px] font-mono text-[#7d99c6] hover:text-[#e8f2ff]">Reset</button>
           </div>
           <StarFilters
             filters={filters}
@@ -72,31 +74,31 @@ export default function Stars() {
       <div className="flex-1 overflow-y-auto p-4">
         {/* Header */}
         <div className="flex items-center gap-2 mb-4 flex-wrap">
-          <h1 className="font-display font-bold text-xl text-[#e8f0f8] mr-2">★ Stars</h1>
-          <span className="text-xs font-mono text-[#5c7aaa]">{shown.length} / {total} shown</span>
+          <h1 className="font-display font-bold text-2xl mr-2 page-title">★ Étoiles</h1>
+          <span className="text-xs font-mono text-[#7d99c6]">{shown.length} / {total} affichées</span>
           <div className="ml-auto flex items-center gap-2">
             <button
               onClick={() => setShowFilters((f) => !f)}
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded text-xs border transition-colors ${
-                showFilters ? "border-[#38bdf8]/40 text-[#38bdf8] bg-[#38bdf8]/5" : "border-[#2a3a5c] text-[#8aaad4]"
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs border transition-colors ${
+                showFilters ? "border-[#fbbf24]/40 text-[#fbbf24] bg-[#fbbf24]/10" : "nav-pill border-[#148eFF]/25 text-[#9db6dd]"
               }`}
             >
-              <SlidersHorizontal size={12} /> Filters
+              <SlidersHorizontal size={12} /> Filtres
             </button>
           </div>
         </div>
 
         <div className="mb-4">
-          <SearchAstronomicalObject value={query} onChange={setQuery} placeholder="Search stars by name or constellation..." />
+          <SearchAstronomicalObject value={query} onChange={setQuery} placeholder="Rechercher une étoile par nom ou constellation..." />
         </div>
 
         {/* Sort bar */}
-        <div className="flex items-center gap-4 mb-4 pb-2 border-b border-[#1e2a42]">
-          <span className="text-[10px] font-mono text-[#3d5278] uppercase tracking-widest">Sort:</span>
-          <SortBtn label="Name" k="name" />
+        <div className="flex items-center gap-4 mb-4 pb-3 border-b border-[#148eFF]/15">
+          <span className="section-label text-[10px]">Tri :</span>
+          <SortBtn label="Nom" k="name" />
           <SortBtn label="Magnitude" k="magnitude" />
           <SortBtn label="Distance" k="distance" />
-          <SortBtn label="Temperature" k="temperature" />
+          <SortBtn label="Température" k="temperature" />
         </div>
 
         {loading ? (
@@ -104,12 +106,12 @@ export default function Stars() {
         ) : error ? (
           <p className="text-red-400 text-sm font-mono">{error}</p>
         ) : sorted.length === 0 ? (
-          <EmptyState title="No stars found." description="Try adjusting your search or filters." />
+          <EmptyState title="Aucune étoile trouvée." description="Essayez d'ajuster votre recherche ou vos filtres." />
         ) : (
           <>
             {data.length > MAX_SHOWN && (
-              <p className="text-[10px] font-mono text-[#3d5278] mb-3">
-                Showing first {MAX_SHOWN} of {data.length} matching stars — refine your search or filters to narrow down.
+              <p className="text-[10px] font-mono text-[#7d99c6] mb-3">
+                Affichage des {MAX_SHOWN} premières étoiles sur {data.length} — affinez votre recherche ou vos filtres.
               </p>
             )}
             <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3 fade-in">

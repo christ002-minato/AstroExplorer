@@ -6,23 +6,23 @@ interface MagnitudeChartProps {
 
 export default function MagnitudeChart({ data }: MagnitudeChartProps) {
   return (
-    <ResponsiveContainer width="100%" height={200}>
-      <BarChart data={data} margin={{ top: 4, right: 8, bottom: 4, left: -20 }}>
+    <ResponsiveContainer width="100%" height={220}>
+      <BarChart data={data} margin={{ top: 6, right: 8, bottom: 6, left: -18 }}>
         <XAxis
           dataKey="range"
-          tick={{ fill: "#5c7aaa", fontSize: 9, fontFamily: "JetBrains Mono" }}
+          tick={{ fill: "#5c7aaa", fontSize: 10, fontFamily: "JetBrains Mono" }}
           axisLine={{ stroke: "#1e2a42" }}
           tickLine={false}
         />
         <YAxis
-          tick={{ fill: "#5c7aaa", fontSize: 9, fontFamily: "JetBrains Mono" }}
+          tick={{ fill: "#5c7aaa", fontSize: 10, fontFamily: "JetBrains Mono" }}
           axisLine={{ stroke: "#1e2a42" }}
           tickLine={false}
         />
         <Tooltip
-          contentStyle={{ background: "#0f1525", border: "1px solid #2a3a5c", borderRadius: 6, fontSize: 11, fontFamily: "JetBrains Mono" }}
-          labelStyle={{ color: "#8aaad4" }}
-          itemStyle={{ color: "#38bdf8" }}
+          contentStyle={{ background: "#0f1525", border: "1px solid #2a3a5c", borderRadius: 6, fontSize: 12, fontFamily: "JetBrains Mono" }}
+          labelStyle={{ color: "#8aaad4", fontFamily: "JetBrains Mono" }}
+          itemStyle={{ color: "#38bdf8", fontFamily: "JetBrains Mono" }}
         />
         <Bar dataKey="count" radius={[3, 3, 0, 0]}>
           {data.map((_, i) => (

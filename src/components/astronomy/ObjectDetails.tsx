@@ -10,8 +10,8 @@ function Row({ label, value }: { label: string; value: string | number | undefin
   if (value == null) return null;
   return (
     <div className="flex items-start justify-between gap-4 py-2 border-b border-[#1e2a42]">
-      <span className="text-[#5c7aaa] font-mono text-xs uppercase tracking-wide shrink-0">{label}</span>
-      <span className="text-[#c4d8ef] font-mono text-xs text-right">{value}</span>
+      <span className="text-[#5c7aaa] font-mono text-xs uppercase tracking-wide shrink-0 w-28">{label}</span>
+      <span className="text-[#c4d8ef] font-mono text-xs text-right break-words">{value}</span>
     </div>
   );
 }

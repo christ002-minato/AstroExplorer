@@ -6,7 +6,7 @@ interface ObjectDistributionChartProps {
 
 export default function ObjectDistributionChart({ data }: ObjectDistributionChartProps) {
   return (
-    <ResponsiveContainer width="100%" height={200}>
+    <ResponsiveContainer width="100%" height={220}>
       <PieChart>
         <Pie
           data={data}
@@ -22,8 +22,8 @@ export default function ObjectDistributionChart({ data }: ObjectDistributionChar
           ))}
         </Pie>
         <Tooltip
-          contentStyle={{ background: "#0f1525", border: "1px solid #2a3a5c", borderRadius: 6, fontSize: 11, fontFamily: "JetBrains Mono" }}
-          itemStyle={{ color: "#c4d8ef" }}
+          contentStyle={{ background: "#0f1525", border: "1px solid #2a3a5c", borderRadius: 6, fontSize: 12, fontFamily: "JetBrains Mono" }}
+          itemStyle={{ color: "#c4d8ef", fontFamily: "JetBrains Mono" }}
         />
         <Legend
           formatter={(value) => <span style={{ color: "#8aaad4", fontSize: 11, fontFamily: "JetBrains Mono" }}>{value}</span>}

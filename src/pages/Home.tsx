@@ -179,56 +179,66 @@ export default function Home() {
     <div className="min-h-full pb-20 lg:pb-0 overflow-x-hidden">
 
       {/* ─── HERO ──────────────────────────────────────────── */}
-      <section ref={heroRef} className="relative px-6 pt-16 pb-12 text-center overflow-hidden">
-        {/* Orrery background — parallax */}
+      <section ref={heroRef} className="relative px-6 pt-20 pb-14 text-center overflow-hidden">
+        {/* Astronomical background image */}
+        <div
+          className="absolute inset-0 pointer-events-none"
+          style={{
+            backgroundImage: "url('/arriere.jpg')",
+            backgroundSize: "cover",
+            backgroundPosition: "center",
+            transform: `translateY(${parallaxY}px) scale(1.08)`,
+            willChange: "transform",
+          }}
+          aria-hidden="true"
+        />
+        <div className="absolute inset-0 pointer-events-none" aria-hidden="true"
+          style={{
+            background:
+              "linear-gradient(to bottom, rgba(5,11,30,0.55) 0%, rgba(5,11,30,0.72) 55%, #050b1e 100%), radial-gradient(ellipse 80% 60% at 50% -10%, rgba(56,189,248,0.14) 0%, transparent 60%)",
+          }}
+        />
+
+        {/* Nebula glows */}
+        <div className="absolute top-1/4 left-1/4 w-64 h-64 rounded-full pointer-events-none"
+          style={{ background: "radial-gradient(circle, rgba(56,189,248,0.12) 0%, transparent 70%)", filter: "blur(40px)" }} />
+        <div className="absolute bottom-1/4 right-1/4 w-48 h-48 rounded-full pointer-events-none"
+          style={{ background: "radial-gradient(circle, rgba(167,139,250,0.12) 0%, transparent 70%)", filter: "blur(30px)" }} />
+
+        {/* Mini orrery watermark */}
         <div
           className="absolute inset-0 flex items-center justify-center pointer-events-none select-none"
-          style={{ transform: `translateY(${parallaxY}px)`, willChange: "transform" }}
+          style={{ transform: `translateY(${parallaxY * 0.5}px)`, willChange: "transform" }}
           aria-hidden="true"
         >
-          <div style={{ opacity: 0.18, width: "min(90vw, 720px)" }}>
+          <div style={{ opacity: 0.14, width: "min(80vw, 640px)" }}>
             <MiniOrrery />
           </div>
         </div>
 
-        {/* Nebula glows */}
-        <div className="absolute top-1/4 left-1/4 w-64 h-64 rounded-full pointer-events-none"
-          style={{ background: "radial-gradient(circle, rgba(56,189,248,0.06) 0%, transparent 70%)", filter: "blur(40px)" }} />
-        <div className="absolute bottom-1/4 right-1/4 w-48 h-48 rounded-full pointer-events-none"
-          style={{ background: "radial-gradient(circle, rgba(167,139,250,0.07) 0%, transparent 70%)", filter: "blur(30px)" }} />
-
         <div className="relative max-w-3xl mx-auto fade-in-up">
           {/* Data source badge */}
-          <div className="inline-flex items-center gap-2 text-xs font-mono text-[#38bdf8] bg-[#38bdf8]/10 border border-[#38bdf8]/20 rounded-full px-3 py-1.5 mb-8">
+          <div className="chip mb-8">
             <span className="w-1.5 h-1.5 bg-emerald-400 rounded-full animate-pulse" />
             Données réelles · Gaia DR3 · NASA Exoplanet Archive · SIMBAD CDS
           </div>
 
-          <h1 className="text-5xl md:text-7xl font-display font-bold text-[#e6f0fa] mb-6 leading-none tracking-tight">
-            Astro<span className="text-[#38bdf8] text-glow-blue">Explorer</span>
+          <h1 className="text-5xl md:text-7xl font-display font-bold mb-6 leading-none tracking-tight hero-title">
+            AstroExplorer
           </h1>
-          <p className="text-lg md:text-xl text-[#84a8d8] mb-10 leading-relaxed max-w-xl mx-auto font-light">
+          <p className="text-lg md:text-xl text-[#b9d2ef] mb-10 leading-relaxed max-w-xl mx-auto font-light [text-shadow:0_2px_18px_rgba(5,11,30,0.6)]">
             Portail interactif d'exploration astronomique.<br />
             Étoiles · Exoplanètes · Galaxies · Système Solaire
           </p>
 
           <div className="flex items-center justify-center gap-3 flex-wrap">
-            <Link
-              to="/solar-system"
-              className="inline-flex items-center gap-2.5 px-6 py-3 rounded-xl font-semibold text-sm bg-[#38bdf8] text-[#030508] hover:bg-[#7dd3fc] transition-all duration-200 glow-blue"
-            >
+            <Link to="/solar-system" className="btn-primary px-6 py-3 text-sm">
               <span>☀️</span> Système Solaire
             </Link>
-            <Link
-              to="/explorer"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl font-semibold text-sm glass border-[#354d74] text-[#c0d6f0] hover:text-white hover:border-[#5474a4] transition-all duration-200"
-            >
+            <Link to="/explorer" className="btn-secondary px-6 py-3 text-sm">
               <Telescope size={16} /> Explorer le ciel
             </Link>
-            <Link
-              to="/gallery"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl font-semibold text-sm glass border-[#354d74] text-[#c0d6f0] hover:text-white hover:border-[#5474a4] transition-all duration-200"
-            >
+            <Link to="/gallery" className="btn-secondary px-6 py-3 text-sm">
               🌌 Galerie
             </Link>
           </div>
@@ -239,14 +249,14 @@ export default function Home() {
 
       {/* ─── SECTIONS GRID ─────────────────────────────────── */}
       <section className="max-w-6xl mx-auto px-4 pb-12">
-        <h2 className="text-xs font-mono text-[#354d74] uppercase tracking-widest mb-6 text-center">
+        <h2 className="section-label mb-8 text-center">
           Catalogue · 6 domaines d'exploration
         </h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 stagger-children">
           {SECTIONS.map((s) => (
             <Link key={s.to} to={s.to} className="group fade-in-up" style={{ opacity: 0, animationFillMode: "forwards" }}>
               <div
-                className="glass rounded-2xl p-5 h-full transition-all duration-300 border border-transparent group-hover:border-[#354d74]"
+                className="glass rounded-2xl p-5 h-full border border-[#148eFF]/10 card-hover"
                 style={{
                   ["--hover-glow" as string]: s.glow,
                 }}
@@ -254,21 +264,21 @@ export default function Home() {
                 <div className="flex items-start justify-between mb-3">
                   <span
                     className="text-3xl transition-transform duration-300 group-hover:scale-110 inline-block"
-                    style={{ filter: `drop-shadow(0 0 8px ${s.glow})` }}
+                    style={{ filter: `drop-shadow(0 0 10px ${s.glow})` }}
                   >
                     {s.emoji}
                   </span>
                   <span
-                    className="text-[10px] font-mono px-2 py-0.5 rounded border"
-                    style={{ color: s.color, borderColor: `${s.color}30`, background: `${s.color}10` }}
+                    className="text-[10px] font-mono px-2 py-0.5 rounded-full border"
+                    style={{ color: s.color, borderColor: `${s.color}40`, background: `${s.color}14` }}
                   >
                     {s.badge}
                   </span>
                 </div>
-                <h3 className="font-display font-semibold text-[#e6f0fa] text-base mb-2 group-hover:text-white transition-colors">
+                <h3 className="font-display font-semibold text-[#f4f8ff] text-base mb-2 group-hover:text-white transition-colors">
                   {s.label}
                 </h3>
-                <p className="text-sm text-[#5474a4] leading-relaxed mb-4 group-hover:text-[#84a8d8] transition-colors">
+                <p className="text-sm text-[#9db6dd] leading-relaxed mb-4 group-hover:text-[#c3d7f5] transition-colors">
                   {s.description}
                 </p>
                 <div className="flex items-center gap-1 text-xs font-mono transition-colors" style={{ color: s.color }}>
@@ -285,19 +295,19 @@ export default function Home() {
 
       {/* ─── REAL SCALE STATS ──────────────────────────────── */}
       <section className="max-w-4xl mx-auto px-4 pb-12">
-        <div className="glass rounded-2xl p-6">
+        <div className="glass rounded-3xl p-6">
           <div className="flex items-center gap-2 mb-5">
             <AlertTriangle size={13} className="text-amber-400 shrink-0" />
             <p className="text-xs font-mono text-amber-400/70">
               Chiffres ci-dessous = échelle réelle des catalogues scientifiques, pas des mocks.
             </p>
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 divide-y sm:divide-y-0 sm:divide-x divide-[#182236]">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 divide-y sm:divide-y-0 sm:divide-x divide-[#148eFF]/15">
             {REAL_STATS.map((s) => (
               <div key={s.label} className="pt-4 sm:pt-0 sm:px-6 first:pt-0 first:pl-0 last:pr-0">
-                <p className="font-display text-3xl font-bold text-[#e6f0fa] text-glow-blue">{s.value}</p>
-                <p className="text-sm text-[#84a8d8] mt-1">{s.label}</p>
-                <p className="text-xs font-mono text-[#354d74] mt-1">{s.note}</p>
+                <p className="font-display text-3xl font-bold text-[#f4f8ff] hero-title">{s.value}</p>
+                <p className="text-sm text-[#b9d2ef] mt-1">{s.label}</p>
+                <p className="text-xs font-mono text-[#6f8ab8] mt-1">{s.note}</p>
               </div>
             ))}
           </div>
@@ -306,7 +316,7 @@ export default function Home() {
 
       {/* ─── ROADMAP ───────────────────────────────────────── */}
       <section className="max-w-4xl mx-auto px-4 pb-16">
-        <h2 className="text-xs font-mono text-[#354d74] uppercase tracking-widest mb-4 text-center">Roadmap API</h2>
+        <h2 className="section-label mb-4 text-center">Roadmap API</h2>
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
           {[
             { step: "ÉTAPE 2", label: "ESA Gaia",      status: "done", color: "#fbbf24" },
@@ -315,9 +325,9 @@ export default function Home() {
             { step: "ÉTAPE 7", label: "Carte du ciel", status: "planned", color: "#fb923c" },
           ].map((r) => (
             <div key={r.step} className={`glass rounded-xl p-3 text-center ${r.status === "done" ? "" : "opacity-60"}`}>
-              <p className="text-[9px] font-mono text-[#354d74] uppercase tracking-widest mb-1">{r.step}</p>
+              <p className="text-[9px] font-mono text-[#6f8ab8] uppercase tracking-widest mb-1">{r.step}</p>
               <p className="text-xs font-medium" style={{ color: r.color }}>{r.label}</p>
-              <p className={`text-[10px] font-mono mt-1 ${r.status === "done" ? "text-emerald-400" : "text-[#354d74]"}`}>
+              <p className={`text-[10px] font-mono mt-1 ${r.status === "done" ? "text-emerald-400" : "text-[#6f8ab8]"}`}>
                 {r.status === "done" ? "✓ Intégré" : "À venir"}
               </p>
             </div>

@@ -52,18 +52,20 @@ export default function Explorer() {
 
   return (
     <div className="flex flex-col h-full pb-20 lg:pb-0">
+      <div className="ambiance ambiance-explorer" aria-hidden="true" />
+
       {/* Top search bar */}
-      <div className="px-4 py-3 border-b border-[#2a3a5c]/40">
+      <div className="px-4 py-3 border-b border-[#148eFF]/15 glass-light">
         <div className="flex gap-2 max-w-2xl">
           <SearchAstronomicalObject value={query} onChange={setQuery} />
           <button
             onClick={() => setShowFilters((f) => !f)}
-            className={`flex items-center gap-1.5 px-3 py-2 rounded-lg text-sm border transition-colors shrink-0 ${
-              showFilters ? "bg-[#1e2a42] border-[#38bdf8]/40 text-[#38bdf8]" : "bg-[#0f1525] border-[#2a3a5c] text-[#8aaad4] hover:border-[#3d5278]"
+            className={`flex items-center gap-1.5 px-4 py-2 rounded-full text-sm border transition-all shrink-0 ${
+              showFilters ? "nav-pill-active" : "nav-pill border-[#148eFF]/25 text-[#9db6dd]"
             }`}
           >
             <SlidersHorizontal size={14} />
-            <span className="hidden sm:inline">Filters</span>
+            <span className="hidden sm:inline">Filtres</span>
           </button>
         </div>
       </div>
@@ -71,14 +73,14 @@ export default function Explorer() {
       <div className="flex flex-1 min-h-0 overflow-hidden">
         {/* Filters sidebar */}
         {showFilters && (
-          <aside className="w-56 shrink-0 border-r border-[#2a3a5c]/40 overflow-y-auto p-4 space-y-5">
+          <aside className="w-56 shrink-0 border-r border-[#148eFF]/15 glass-light overflow-y-auto p-4 space-y-5">
             <div className="flex items-center justify-between">
-              <h3 className="text-xs font-mono text-[#38bdf8] uppercase tracking-widest">Filters</h3>
-              <button onClick={resetFilters} className="text-[10px] font-mono text-[#5c7aaa] hover:text-[#c4d8ef]">Reset</button>
+              <h3 className="text-xs font-mono text-[#7dd3fc] uppercase tracking-widest">Filtres</h3>
+              <button onClick={resetFilters} className="text-[10px] font-mono text-[#7d99c6] hover:text-[#e8f2ff]">Reset</button>
             </div>
 
             <div>
-              <h4 className="text-[10px] font-mono text-[#5c7aaa] uppercase tracking-widest mb-2">Object Type</h4>
+              <h4 className="text-[10px] font-mono text-[#7d99c6] uppercase tracking-widest mb-2">Type d'objet</h4>
               {TYPE_CONFIG.map(({ type, label, color }) => (
                 <label key={type} className="flex items-center gap-2.5 py-1 cursor-pointer group">
                   <input
@@ -88,14 +90,14 @@ export default function Explorer() {
                     className="w-3.5 h-3.5"
                     style={{ accentColor: color }}
                   />
-                  <span className="text-xs text-[#8aaad4] group-hover:text-[#c4d8ef] transition-colors">{label}</span>
+                  <span className="text-xs text-[#a3bcdc] group-hover:text-[#e8f2ff] transition-colors">{label}</span>
                 </label>
               ))}
             </div>
 
             <div>
-              <h4 className="text-[10px] font-mono text-[#5c7aaa] uppercase tracking-widest mb-2">
-                Max Magnitude: {filters.magnitudeRange[1].toFixed(1)}
+              <h4 className="text-[10px] font-mono text-[#7d99c6] uppercase tracking-widest mb-2">
+                Magnitude max : {filters.magnitudeRange[1].toFixed(1)}
               </h4>
               <input
                 type="range" min={-2} max={26} step={0.5}
@@ -106,8 +108,8 @@ export default function Explorer() {
             </div>
 
             <div>
-              <h4 className="text-[10px] font-mono text-[#5c7aaa] uppercase tracking-widest mb-2">
-                Max Distance: {filters.distanceRange[1] >= 150000 ? "All" : `${filters.distanceRange[1].toLocaleString()} ly`}
+              <h4 className="text-[10px] font-mono text-[#7d99c6] uppercase tracking-widest mb-2">
+                Distance max : {filters.distanceRange[1] >= 150000 ? "Tout" : `${filters.distanceRange[1].toLocaleString()} a.l.`}
               </h4>
               <input
                 type="range" min={0} max={150000} step={1000}
@@ -124,8 +126,8 @@ export default function Explorer() {
           {/* Sky map */}
           <div>
             <div className="flex items-center justify-between mb-2">
-              <h3 className="text-xs font-mono text-[#5c7aaa] uppercase tracking-widest">Sky Map · Equirectangular v1</h3>
-              <span className="text-[10px] font-mono text-[#2a3a5c]">{mapObjects.length} objects</span>
+              <h3 className="section-label text-[11px]">Carte du ciel · Projection équirectangulaire</h3>
+              <span className="text-[10px] font-mono text-[#7d99c6]">{mapObjects.length} objets</span>
             </div>
             <SkyMap objects={mapObjects} onSelect={(obj) => navigate(`/object/${obj.id}`)} />
           </div>
@@ -133,8 +135,8 @@ export default function Explorer() {
           {/* Results */}
           <div>
             <div className="flex items-center justify-between mb-3">
-              <h3 className="text-xs font-mono text-[#5c7aaa] uppercase tracking-widest">
-                Results <span className="text-[#38bdf8]">{total.toLocaleString()}</span>
+              <h3 className="section-label text-[11px]">
+                Résultats <span className="text-[#7dd3fc]">{total.toLocaleString()}</span>
               </h3>
             </div>
 
@@ -145,13 +147,13 @@ export default function Explorer() {
             ) : (
               <div className="space-y-4">
                 {total > MAX_SHOWN * 3 && (
-                  <p className="text-[10px] font-mono text-[#3d5278]">
-                    {total.toLocaleString()} matching objects — showing the first {MAX_SHOWN} per type. Narrow your search or filters.
+                  <p className="text-[10px] font-mono text-[#7d99c6]">
+                    {total.toLocaleString()} objets correspondants — affichage des {MAX_SHOWN} premiers par type. Affinez votre recherche ou vos filtres.
                   </p>
                 )}
                 {visibleStars.length > 0 && (
                   <div>
-                    <h4 className="text-xs font-mono text-[#fbbf24]/70 uppercase tracking-widest mb-2">★ Stars ({stars.length.toLocaleString()})</h4>
+                    <h4 className="section-label text-[11px] text-[#fbbf24]/80 mb-2">★ Étoiles ({stars.length.toLocaleString()})</h4>
                     <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3">
                       {visibleStars.map((s) => <StarCard key={s.id} star={s} />)}
                     </div>
@@ -159,7 +161,7 @@ export default function Explorer() {
                 )}
                 {visiblePlanets.length > 0 && (
                   <div>
-                    <h4 className="text-xs font-mono text-[#38bdf8]/70 uppercase tracking-widest mb-2">⬤ Exoplanets ({planets.length.toLocaleString()})</h4>
+                    <h4 className="section-label text-[11px] text-[#7dd3fc]/80 mb-2">⬤ Exoplanètes ({planets.length.toLocaleString()})</h4>
                     <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3">
                       {visiblePlanets.map((p) => <PlanetCard key={p.id} planet={p} />)}
                     </div>
@@ -167,7 +169,7 @@ export default function Explorer() {
                 )}
                 {visibleGalaxies.length > 0 && (
                   <div>
-                    <h4 className="text-xs font-mono text-[#a78bfa]/70 uppercase tracking-widest mb-2">◎ Galaxies ({galaxies.length.toLocaleString()})</h4>
+                    <h4 className="section-label text-[11px] text-[#c4b5fd]/80 mb-2">◎ Galaxies ({galaxies.length.toLocaleString()})</h4>
                     <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3">
                       {visibleGalaxies.map((g) => <GalaxyCard key={g.id} galaxy={g} />)}
                     </div>

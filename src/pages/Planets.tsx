@@ -52,7 +52,7 @@ export default function Planets() {
     return (
       <button
         onClick={() => toggleSort(k)}
-        className={`flex items-center gap-1 text-xs font-mono transition-colors ${active ? "text-[#38bdf8]" : "text-[#5c7aaa] hover:text-[#8aaad4]"}`}
+        className={`flex items-center gap-1 text-xs font-mono transition-colors ${active ? "text-[#7dd3fc]" : "text-[#7d99c6] hover:text-[#b9d2ef]"}`}
       >
         {label}
         {active ? (sortAsc ? <ChevronUp size={12} /> : <ChevronDown size={12} />) : null}
@@ -62,11 +62,13 @@ export default function Planets() {
 
   return (
     <div className="flex h-full pb-20 lg:pb-0">
+      <div className="ambiance ambiance-planets" aria-hidden="true" />
+
       {showFilters && (
-        <aside className="w-56 shrink-0 border-r border-[#2a3a5c]/40 overflow-y-auto p-4">
+        <aside className="w-56 shrink-0 border-r border-[#148eFF]/15 glass-light overflow-y-auto p-4">
           <div className="flex items-center justify-between mb-4">
-            <h3 className="text-xs font-mono text-[#38bdf8] uppercase tracking-widest">Filters</h3>
-            <button onClick={resetFilters} className="text-[10px] font-mono text-[#5c7aaa] hover:text-[#c4d8ef]">Reset</button>
+            <h3 className="text-xs font-mono text-[#7dd3fc] uppercase tracking-widest">Filters</h3>
+            <button onClick={resetFilters} className="text-[10px] font-mono text-[#7d99c6] hover:text-[#e8f2ff]">Reset</button>
           </div>
           <PlanetFilters filters={filters} onDistanceChange={setDistanceRange} onDiscoveryYearChange={setDiscoveryYearRange} />
         </aside>
@@ -74,44 +76,44 @@ export default function Planets() {
 
       <div className="flex-1 overflow-y-auto p-4">
         <div className="flex items-center gap-2 mb-4 flex-wrap">
-          <h1 className="font-display font-bold text-xl text-[#e8f0f8] mr-2">⬤ Exoplanets</h1>
-          <span className="text-xs font-mono text-[#5c7aaa]">{shown.length} / {total} shown</span>
+          <h1 className="font-display font-bold text-2xl mr-2 page-title">⬤ Exoplanètes</h1>
+          <span className="text-xs font-mono text-[#7d99c6]">{shown.length} / {total} affichées</span>
           <div className="ml-auto flex items-center gap-2">
             <button
               onClick={() => setShowChart((v) => !v)}
-              className="text-xs font-mono text-[#5c7aaa] hover:text-[#8aaad4] border border-[#2a3a5c] px-2 py-1 rounded transition-colors"
+              className="nav-pill text-xs font-mono border border-[#148eFF]/25 text-[#9db6dd]"
             >
-              {showChart ? "Hide" : "Show"} chart
+              {showChart ? "Masquer" : "Afficher"} le graphique
             </button>
             <button
               onClick={() => setShowFilters((f) => !f)}
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded text-xs border transition-colors ${
-                showFilters ? "border-[#38bdf8]/40 text-[#38bdf8] bg-[#38bdf8]/5" : "border-[#2a3a5c] text-[#8aaad4]"
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs border transition-colors ${
+                showFilters ? "border-[#7dd3fc]/40 text-[#7dd3fc] bg-[#38bdf8]/10" : "nav-pill border-[#148eFF]/25 text-[#9db6dd]"
               }`}
             >
-              <SlidersHorizontal size={12} /> Filters
+              <SlidersHorizontal size={12} /> Filtres
             </button>
           </div>
         </div>
 
         <div className="mb-4">
-          <SearchAstronomicalObject value={query} onChange={setQuery} placeholder="Search exoplanets by name or host star..." />
+          <SearchAstronomicalObject value={query} onChange={setQuery} placeholder="Rechercher une exoplanète par nom ou étoile hôte..." />
         </div>
 
         {showChart && chartData.length > 0 && (
-          <div className="glass rounded-lg p-4 mb-4">
-            <p className="text-[10px] font-mono text-[#5c7aaa] uppercase tracking-widest mb-2">Distance vs. Mass scatter (ly · M⊕)</p>
+          <div className="glass rounded-2xl p-4 mb-4">
+            <p className="text-[10px] font-mono text-[#7d99c6] uppercase tracking-widest mb-2">Distance vs. Masse (années-lumière · M⊕)</p>
             <DistanceChart data={chartData} color="#38bdf8" />
           </div>
         )}
 
-        <div className="flex items-center gap-4 mb-4 pb-2 border-b border-[#1e2a42] flex-wrap">
-          <span className="text-[10px] font-mono text-[#3d5278] uppercase tracking-widest">Sort:</span>
-          <SortBtn label="Name" k="name" />
-          <SortBtn label="Mass" k="mass" />
-          <SortBtn label="Radius" k="radius" />
-          <SortBtn label="Period" k="orbitalPeriod" />
-          <SortBtn label="Year" k="discoveryYear" />
+        <div className="flex items-center gap-4 mb-4 pb-3 border-b border-[#148eFF]/15 flex-wrap">
+          <span className="section-label text-[10px]">Tri :</span>
+          <SortBtn label="Nom" k="name" />
+          <SortBtn label="Masse" k="mass" />
+          <SortBtn label="Rayon" k="radius" />
+          <SortBtn label="Période" k="orbitalPeriod" />
+          <SortBtn label="Année" k="discoveryYear" />
           <SortBtn label="Distance" k="distance" />
         </div>
 
@@ -120,12 +122,12 @@ export default function Planets() {
         ) : error ? (
           <p className="text-red-400 text-sm font-mono">{error}</p>
         ) : sorted.length === 0 ? (
-          <EmptyState title="No exoplanets found." />
+          <EmptyState title="Aucune exoplanète trouvée." />
         ) : (
           <>
             {data.length > MAX_SHOWN && (
-              <p className="text-[10px] font-mono text-[#3d5278] mb-3">
-                Showing first {MAX_SHOWN} of {data.length} matching planets — refine your search or filters to narrow down.
+              <p className="text-[10px] font-mono text-[#7d99c6] mb-3">
+                Affichage des {MAX_SHOWN} premières planètes sur {data.length} — affinez votre recherche ou vos filtres.
               </p>
             )}
             <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3 fade-in">
