@@ -1,0 +1,13 @@
+{
+  "title": "AstroExplorer",
+  "description": "Explore the solar system, stars, galaxies and more with AstroExplorer.",
+  "language": "en",
+  "robots": {
+    "index": true
+  },
+  "icons": {},
+  "openGraph": {},
+  "analytics": {},
+  "customScripts": {},
+  "accessibility": {}
+}

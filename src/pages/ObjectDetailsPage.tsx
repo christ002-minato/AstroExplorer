@@ -7,12 +7,16 @@ import { getStarById } from "@/api/gaia";
 import { getPlanetById } from "@/api/nasa";
 import { getGalaxyById } from "@/api/simbad";
 import { getNotableObjectById } from "@/api/notableObjects";
+import SolarBodyDetails from "@/components/astronomy/SolarBodyDetails";
+import solarData from "@/data/solarSystem.json";
 import type { AstronomicalObject } from "@/types/astronomy";
+import type { SolarBody } from "@/types/solarSystem";
 
 export default function ObjectDetailsPage() {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
   const [object, setObject] = useState<AstronomicalObject | null>(null);
+  const [solarBody, setSolarBody] = useState<SolarBody | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
@@ -20,6 +24,15 @@ export default function ObjectDetailsPage() {
     if (!id) return;
     setLoading(true);
     setError(null);
+    setObject(null);
+    setSolarBody(null);
+
+    const solar = (solarData as SolarBody[]).find((b) => b.id === id);
+    if (solar) {
+      setSolarBody(solar);
+      setLoading(false);
+      return;
+    }
 
     const type = id.startsWith("gaia-") ? "star" : id.startsWith("exoplanet-") ? "exoplanet" : "galaxy";
 
@@ -64,6 +77,16 @@ export default function ObjectDetailsPage() {
         <div className="text-center py-12">
           <p className="text-red-400 font-mono text-sm">{error}</p>
           <Link to="/explorer" className="text-[#38bdf8] text-sm mt-4 inline-block hover:underline">← Return to Explorer</Link>
+        </div>
+      ) : solarBody ? (
+        <div className="glass rounded-xl p-6 fade-in">
+          <SolarBodyDetails body={solarBody} />
+
+          <div className="mt-6 pt-4 border-t border-[#1e2a42]">
+            <p className="text-[10px] font-mono text-[#2a3a5c]">
+              Données de démonstration — fiche du système solaire.
+            </p>
+          </div>
         </div>
       ) : object ? (
         <div className="glass rounded-xl p-6 fade-in">
